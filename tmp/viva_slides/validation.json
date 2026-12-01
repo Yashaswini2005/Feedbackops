@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "presentation-finalization.v1",
+  "finalSha256": "c77baeb421fce0ec75b277b33c6b41c8fda38f60bad58a9edf376b6b7fb2c605",
+  "byteCount": 74760,
+  "packageIntegrity": {
+    "chart_count": 0,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 7,
+    "relationship_part_count": 26,
+    "slide_count": 7,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 90,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 90
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    },
+    "semantic_headings_checked_by_slide": {
+      "1": 2,
+      "2": 3,
+      "3": 5,
+      "4": 6,
+      "5": 6,
+      "6": 7,
+      "7": 4
+    },
+    "slide_count": 7,
+    "slide_size_in": [
+      13.3333,
+      7.5
+    ],
+    "speaker_notes_slides_checked": 7,
+    "subtitle_rules": {
+      "checked_slides": 7,
+      "matched_rules": [],
+      "passed": true,
+      "performed": true,
+      "template_sha256": null
+    },
+    "warning_count": 0,
+    "warnings": [],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "chart_workbook_text_uses": {},
+      "checked_text_script_count": 90,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Arial"
+      ],
+      "observed_font_use_counts": {
+        "Arial": 90
+      },
+      "passed": true,
+      "performed": true,
+      "primary_font_families": [
+        "Arial"
+      ],
+      "size_grid": {
+        "increment_pt": 0.5,
+        "nonconforming_uses": 0,
+        "passed": true,
+        "preserved_source_uses": 0
+      }
+    }
+  },
+  "fontSelection": {
+    "basis": "design",
+    "approvedFamilies": [
+      "Arial"
+    ],
+    "scriptFonts": {},
+    "userRequestQuoteSha256": null,
+    "referenceSha256": null,
+    "referenceFontsVerifiedInEncodedText": false,
+    "chart_workbook_text_uses": {},
+    "checked_text_script_count": 90,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Arial"
+    ],
+    "observed_font_use_counts": {
+      "Arial": 90
+    },
+    "passed": true,
+    "performed": true,
+    "primary_font_families": [
+      "Arial"
+    ],
+    "size_grid": {
+      "increment_pt": 0.5,
+      "nonconforming_uses": 0,
+      "passed": true,
+      "preserved_source_uses": 0
+    }
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 7,
+    "sha256": "c77baeb421fce0ec75b277b33c6b41c8fda38f60bad58a9edf376b6b7fb2c605",
+    "runtimeNodeModules": "C:/Users/Vinayaka/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+    "nodeExecutable": "C:\\Users\\Vinayaka\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
+  },
+  "nativeTableArithmetic": {
+    "performed": true,
+    "checked_column_count": 0,
+    "checks": [],
+    "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+    "eligible_table_count": 0,
+    "finding_count": 0,
+    "findings": [],
+    "native_table_count": 0,
+    "passed": true,
+    "schema_version": "presentation-native-table-arithmetic.v1",
+    "skipped_tables": [],
+    "slide_count": 7,
+    "warning_count": 0,
+    "warnings": []
+  },
+  "nativeChartTitles": {
+    "performed": true,
+    "checks": [],
+    "finding_count": 0,
+    "findings": [],
+    "native_chart_count": 0,
+    "native_powerpoint_verified": false,
+    "passed": true,
+    "presentation_sha256": "c77baeb421fce0ec75b277b33c6b41c8fda38f60bad58a9edf376b6b7fb2c605",
+    "review_items": [],
+    "schema_version": "presentation-native-chart-titles.v1",
+    "slide_count": 7,
+    "source_text_emitted": false,
+    "unresolved_linked_title_count": 0
+  },
+  "sourceDerivedPolicyFlags": [
+    "--expected-slide-size-emu",
+    "12192000,6858000",
+    "--validate-bullet-geometry",
+    "--cover-role",
+    "cover",
+    "--expected-slide-count",
+    "7",
+    "--max-slide-count",
+    "7",
+    "--require-semantic-heading-punctuation",
+    "--approved-font-family",
+    "Arial",
+    "--check-subtitle-rules"
+  ],
+  "nativeChartValidation": {
+    "detectedOwnerSlides": [],
+    "detectedChartCount": 0,
+    "targetApplication": null,
+    "sourceChartOwnersExplicitlyDeclared": false,
+    "validatorRan": false,
+    "passed": true
+  }
+}

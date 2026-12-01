@@ -1,0 +1,20 @@
+{
+  "rows": 750,
+  "missing_columns": [],
+  "issues": [],
+  "invalid_text": 0,
+  "invalid_labels": 0,
+  "duplicate_text": 0,
+  "category_counts": {
+    "Payment": 108,
+    "Delivery": 108,
+    "Refund": 108,
+    "Account": 108,
+    "Product": 108,
+    "Return": 105,
+    "General": 105
+  },
+  "missing_categories": [],
+  "passed": true,
+  "dataset_sha256": "da19dda311b4aa2ddc8e74835ff502661ff304bea2f04cd13be1f18316963c39"
+}

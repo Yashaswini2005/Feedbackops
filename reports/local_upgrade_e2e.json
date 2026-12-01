@@ -1,0 +1,39 @@
+{
+  "workspace": "Isolated synthetic integration check",
+  "ticket_id": "FB-D68064223AF34D7BBD5988C7B1685559",
+  "model_id": "qwen3:1.7b",
+  "model_revision": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "extraction_status": "success",
+  "response_status": "success",
+  "generated_draft": "The order reference is TEST-LOCAL-001. The issue is a duplicate charge after checkout failed. We will review the payment records to determine the cause and provide a resolution.",
+  "generation_ms": 22494.18160005007,
+  "validation_trace": [
+    {
+      "task": "extraction",
+      "attempt": 1,
+      "raw_output": "{\"issue\":\"Duplicate charges after checkout failed\",\"amount\":1200,\"order_status\":\"failed\"}",
+      "validation": "passed"
+    },
+    {
+      "task": "response",
+      "attempt": 1,
+      "raw_output": "I understand the concern about the duplicate charges. Our team will review the order details and investigate the issue. Could you share the order reference (TEST-LOCAL-001) so we can check the payment records? We will provide the next step once the review is complete.",
+      "validation": "rejected",
+      "reason": "The order reference is already supplied. Do not ask for it again. Use it and ask only for a genuinely missing fact."
+    },
+    {
+      "task": "response",
+      "attempt": 2,
+      "raw_output": "The order reference is TEST-LOCAL-001. The issue is a duplicate charge after checkout failed. We will review the payment records to determine the cause and provide a resolution.",
+      "validation": "passed"
+    }
+  ],
+  "final_status": "Closed",
+  "ownership_check": "passed",
+  "publication": "explicit staff approval",
+  "policy_sources": [
+    "support_operations.md#2",
+    "support_operations.md#1",
+    "support_operations.md#5"
+  ]
+}

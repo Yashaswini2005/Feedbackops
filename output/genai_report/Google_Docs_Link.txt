@@ -1,0 +1,13 @@
+FeedbackOps - CS4204 Generative Models and Prompt Engineering
+Editable Google Docs report:
+https://docs.google.com/document/d/1RMv-sEzpVLghIqQ_1giW7KNMpLxsJNqiEhQsR4wrcAU/edit
+
+Team:
+YASHASWINI M - 1RVU23BSC178
+S KUSUMA - 1RVU23BSC123
+MONISHA - 1RVU23BSC085
+
+Prepared using the supplied RV University template. 16 verified PDF pages.
+Focus: Generative AI, Prompt Engineering, local RAG, validation and staff approval.
+GitHub URL is intentionally blank for the team to fill later.
+A verified PDF copy is saved in this same folder. Edit the report through the Google Docs link above.

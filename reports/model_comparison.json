@@ -1,0 +1,282 @@
+{
+  "created_at": "2026-11-16T06:47:21.675266+00:00",
+  "dataset_sha256": "da19dda311b4aa2ddc8e74835ff502661ff304bea2f04cd13be1f18316963c39",
+  "baseline_model_version": "tfidf-lr-20261013T141252414970Z-da19dda3",
+  "train_rows": 600,
+  "test_rows": 150,
+  "cv_folds": 5,
+  "results": [
+    {
+      "algorithm": "logistic",
+      "cv_accuracy": 1.0,
+      "cv_macro_f1": 1.0,
+      "cv_macro_f1_std": 0.0,
+      "holdout_accuracy": 1.0,
+      "holdout_macro_f1": 1.0,
+      "fit_ms": 164.27569999359548,
+      "prediction_ms_per_row": 0.21746733381102482,
+      "classification_report": {
+        "Account": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 22.0
+        },
+        "Delivery": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "General": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "Payment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 22.0
+        },
+        "Product": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 22.0
+        },
+        "Refund": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "Return": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          21
+        ]
+      ]
+    },
+    {
+      "algorithm": "linear_svm",
+      "cv_accuracy": 1.0,
+      "cv_macro_f1": 1.0,
+      "cv_macro_f1_std": 0.0,
+      "holdout_accuracy": 1.0,
+      "holdout_macro_f1": 1.0,
+      "fit_ms": 308.2451999653131,
+      "prediction_ms_per_row": 0.2827986671278874,
+      "classification_report": {
+        "Account": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 22.0
+        },
+        "Delivery": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "General": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "Payment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 22.0
+        },
+        "Product": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 22.0
+        },
+        "Refund": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "Return": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 21.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          21,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          21
+        ]
+      ]
+    }
+  ],
+  "near_duplicate_diagnostic": {
+    "threshold": 0.85,
+    "holdout_rows_above_threshold": 19,
+    "holdout_rows": 150,
+    "meaning": "Character similarity to the closest training text. This flags template overlap for review and is not proof of exact duplication."
+  },
+  "selection_rule": "Review training-only CV macro F1 before choosing a reviewed candidate algorithm. Holdout is evaluation evidence, not a tuning dataset.",
+  "limitation": "The dataset is synthetic and template overlap can inflate both CV and holdout results. Collect independently reviewed real complaints before claiming generalisation."
+}

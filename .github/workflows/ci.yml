@@ -1,0 +1,37 @@
+name: FeedbackOps checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install lightweight dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Validate training data
+        run: python -m training.data_quality --output reports/data_quality.json
+      - name: Train the reproducible small classifier
+        run: python -m training.train
+      - name: Run offline tests
+        run: python -m pytest -q --junitxml=reports/junit.xml
+      - name: Evaluate the fixed synthetic holdout
+        run: python -m training.evaluate
+      - name: Save test and evaluation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feedbackops-check-results
+          path: |
+            reports/data_quality.json
+            reports/evaluation.json
+            reports/junit.xml
+          retention-days: 14
+          if-no-files-found: warn

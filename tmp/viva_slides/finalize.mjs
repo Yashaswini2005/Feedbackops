@@ -1,0 +1,6 @@
+import path from 'node:path';
+import {finalizePresentation} from 'file:///C:/Users/Vinayaka/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.11929/skills/presentations/container_tools/artifact_tool_utils.mjs';
+const root='C:/Users/Vinayaka/OneDrive/Documents/New project/FeedbackOps';
+const skill='C:/Users/Vinayaka/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.11929/skills/presentations';
+process.env.RUNTIME_NODE_MODULES='C:/Users/Vinayaka/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
+console.log(JSON.stringify(await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,'tmp/viva_slides/candidate.pptx'),finalPath:path.join(root,'output/presentations/FeedbackOps_MLOps_Viva_7_Slides.pptx'),pythonExecutable:'C:/Users/Vinayaka/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe',integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry'],requestedSlideCount:7,maxTotalSlideCount:7,fontPolicy:{basis:'design',families:['Arial']},verifyArtifactToolImport:true,receiptPath:path.join(root,'tmp/viva_slides/validation.json')})));

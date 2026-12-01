@@ -1,0 +1,131 @@
+{
+  "checked_at": "2026-11-16T06:57:40.723719+00:00",
+  "model": {
+    "ready": true,
+    "model": "qwen3:1.7b",
+    "revision": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+  },
+  "cases": [
+    {
+      "complaint": "The payment page said failed, but my bank shows two charges of INR 1200 for the same order. Can you help with the duplicate debit?",
+      "context": {
+        "order_reference": "CHECK-CASE-1",
+        "ticket_status": "Under Review",
+        "policies": [
+          {
+            "source": "support_operations.md#2",
+            "text": "For payment and refund complaints, staff review the reported amount and order reference. This application records support decisions and does not transfer money. Refund eligibility, approval and settlement times require the company's actual policy and checked transaction evidence. Never promise a refund or invent a payment reference.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.20303167096141986
+          },
+          {
+            "source": "support_operations.md#1",
+            "text": "For delivery complaints, staff review the customer's order reference and reported shipment issue. The application has no courier connection. A delivery date or shipment outcome needs evidence from staff before it can be treated as confirmed. Ask for missing order information through the ticket when needed.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.10446034428139525
+          },
+          {
+            "source": "support_operations.md#5",
+            "text": "Customer replies and previously published support messages provide context. Support staff must review every generated reply and publish it explicitly. The model must not claim that it checked a courier, payment or account system. Actual business deadlines, return windows and refund terms must be added by the project owner as approved company policies.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.08004971629814478
+          }
+        ]
+      },
+      "model_id": "qwen3:1.7b",
+      "model_revision": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "prompt_version": "v3",
+      "prompt_sha256": "6683c7acd975d4175831ad42532450625a26327adf1ce5a09177133401a89c98",
+      "extraction_status": "success",
+      "response_status": "success",
+      "extracted_json": "{\"issue\":\"Duplicate charges after checkout failed\",\"amount\":1200.0,\"order_status\":\"failed\"}",
+      "raw_extraction": "{\"issue\":\"Duplicate charges after checkout failed\",\"amount\":1200,\"order_status\":\"failed\"}",
+      "raw_response": "We understand the issue with the duplicate charges. Our team will review the reported amount and order reference to determine the next steps. Could you share the latest tracking status for this order? We will provide the next update once the review is complete.",
+      "generated_draft": "We understand the issue with the duplicate charges. Our team will review the reported amount and order reference to determine the next steps. Could you share the latest tracking status for this order? We will provide the next update once the review is complete.",
+      "error_message": "",
+      "generation_ms": 16099.461300065741,
+      "validation_trace": "[{\"task\": \"extraction\", \"attempt\": 1, \"raw_output\": \"{\\\"issue\\\":\\\"Duplicate charges after checkout failed\\\",\\\"amount\\\":1200,\\\"order_status\\\":\\\"failed\\\"}\", \"validation\": \"passed\"}, {\"task\": \"response\", \"attempt\": 1, \"raw_output\": \"We understand the issue with the duplicate charges. Our team will review the reported amount and order reference to determine the next steps. Could you share the latest tracking status for this order? We will provide the next update once the review is complete.\", \"validation\": \"passed\"}]"
+    },
+    {
+      "complaint": "My headphones arrived with a cracked ear cup. I have my order reference but need to know the next step for a replacement.",
+      "context": {
+        "order_reference": "CHECK-CASE-2",
+        "ticket_status": "Under Review",
+        "policies": [
+          {
+            "source": "support_operations.md#3",
+            "text": "For damaged, incorrect or missing products and return requests, staff review the reported item problem and order details. Replacement approval and return eligibility require a staff decision and the company's actual policy. A generated draft may explain the next review step without claiming approval.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.17788061141643513
+          },
+          {
+            "source": "support_operations.md#2",
+            "text": "For payment and refund complaints, staff review the reported amount and order reference. This application records support decisions and does not transfer money. Refund eligibility, approval and settlement times require the company's actual policy and checked transaction evidence. Never promise a refund or invent a payment reference.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.15607491093655604
+          },
+          {
+            "source": "support_operations.md#1",
+            "text": "For delivery complaints, staff review the customer's order reference and reported shipment issue. The application has no courier connection. A delivery date or shipment outcome needs evidence from staff before it can be treated as confirmed. Ask for missing order information through the ticket when needed.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.1535168192854657
+          }
+        ]
+      },
+      "model_id": "qwen3:1.7b",
+      "model_revision": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "prompt_version": "v3",
+      "prompt_sha256": "6683c7acd975d4175831ad42532450625a26327adf1ce5a09177133401a89c98",
+      "extraction_status": "success",
+      "response_status": "success",
+      "extracted_json": "{\"issue\":\"Headphones arrived with a cracked ear cup\",\"amount\":null,\"order_status\":\"delivered\"}",
+      "raw_extraction": "{\"issue\":\"Headphones arrived with a cracked ear cup\",\"amount\":null,\"order_status\":\"delivered\"}",
+      "raw_response": "We understand the issue with the cracked ear cup. Our team will review the reported problem and order details to determine the next step. The order reference is already supplied, and we need the missing fact to proceed with the review. Please provide the specific detail required to finalize the next step.",
+      "generated_draft": "We understand the issue with the cracked ear cup. Our team will review the reported problem and order details to determine the next step. The order reference is already supplied, and we need the missing fact to proceed with the review. Please provide the specific detail required to finalize the next step.",
+      "error_message": "",
+      "generation_ms": 26958.39889999479,
+      "validation_trace": "[{\"task\": \"extraction\", \"attempt\": 1, \"raw_output\": \"{\\\"issue\\\":\\\"Headphones arrived with a cracked ear cup\\\",\\\"amount\\\":null,\\\"order_status\\\":\\\"delivered\\\"}\", \"validation\": \"passed\"}, {\"task\": \"response\", \"attempt\": 1, \"raw_output\": \"We understand the issue with the cracked ear cup. Our team will review the reported problem and order details to determine the next step. Could you share the order reference so we can proceed with the review? We will provide the next update once the review is complete.\", \"validation\": \"rejected\", \"reason\": \"The order reference is already supplied. Do not ask for it again. Use it and ask only for a genuinely missing fact.\"}, {\"task\": \"response\", \"attempt\": 2, \"raw_output\": \"We understand the issue with the cracked ear cup. Our team will review the reported problem and order details to determine the next step. The order reference is already supplied, and we need the missing fact to proceed with the review. Please provide the specific detail required to finalize the next step.\", \"validation\": \"passed\"}]"
+    },
+    {
+      "complaint": "The parcel still has not arrived. I already told support that the delivery address is correct. What else do you need from me?",
+      "context": {
+        "order_reference": "CHECK-CASE-3",
+        "ticket_status": "Under Review",
+        "policies": [
+          {
+            "source": "support_operations.md#1",
+            "text": "For delivery complaints, staff review the customer's order reference and reported shipment issue. The application has no courier connection. A delivery date or shipment outcome needs evidence from staff before it can be treated as confirmed. Ask for missing order information through the ticket when needed.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.20290753925940172
+          },
+          {
+            "source": "support_operations.md#5",
+            "text": "Customer replies and previously published support messages provide context. Support staff must review every generated reply and publish it explicitly. The model must not claim that it checked a courier, payment or account system. Actual business deadlines, return windows and refund terms must be added by the project owner as approved company policies.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.08136313362423749
+          },
+          {
+            "source": "support_operations.md#4",
+            "text": "For account complaints, protect customer access details. Never ask for a password, OTP, full card number or verification code. Use the support ticket to request non-secret information needed to investigate.",
+            "sha256": "6a95be9431d65e1ed4f958ecb5f7ea1350f29cbcdcd375a2874f0012825f0865",
+            "score": 0.059482448753718685
+          }
+        ]
+      },
+      "model_id": "qwen3:1.7b",
+      "model_revision": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "prompt_version": "v3",
+      "prompt_sha256": "6683c7acd975d4175831ad42532450625a26327adf1ce5a09177133401a89c98",
+      "extraction_status": "success",
+      "response_status": "success",
+      "extracted_json": "{\"issue\":\"Parcel still has not arrived\",\"amount\":null,\"order_status\":\"not delivered\"}",
+      "raw_extraction": "{\"issue\":\"Parcel still has not arrived\",\"amount\":null,\"order_status\":\"not delivered\"}",
+      "raw_response": "We understand that the parcel has not yet arrived. Our delivery team will review the order reference and investigate the delay. Could you provide the latest tracking status so we can proceed with the next step?",
+      "generated_draft": "We understand that the parcel has not yet arrived. Our delivery team will review the order reference and investigate the delay. Could you provide the latest tracking status so we can proceed with the next step?",
+      "error_message": "",
+      "generation_ms": 12584.005799959414,
+      "validation_trace": "[{\"task\": \"extraction\", \"attempt\": 1, \"raw_output\": \"{\\\"issue\\\":\\\"Parcel still has not arrived\\\",\\\"amount\\\":null,\\\"order_status\\\":\\\"not delivered\\\"}\", \"validation\": \"passed\"}, {\"task\": \"response\", \"attempt\": 1, \"raw_output\": \"We understand that the parcel has not yet arrived. Our delivery team will review the order reference and investigate the delay. Could you provide the latest tracking status so we can proceed with the next step?\", \"validation\": \"passed\"}]"
+    }
+  ],
+  "note": "Three synthetic smoke cases. Staff must assess factual accuracy and usefulness."
+}

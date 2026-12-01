@@ -1,0 +1,47 @@
+[
+  {
+    "complaint": "My payment of INR 3500 was deducted, but my order failed.",
+    "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "prompt_version": "v2",
+    "prompt_sha256": "0c036ea8fc90dbf0981020c24f82450b7830bfb32bacf2c821931f26a2d8d4e3",
+    "extraction_status": "success",
+    "response_status": "success",
+    "extracted_json": "{\"issue\":\"Payment deducted but order failed\",\"amount\":3500.0,\"order_status\":null}",
+    "raw_extraction": "{\"issue\": \"Payment deducted but order failed\", \"amount\": 3500, \"order_status\": null}",
+    "raw_response": "We apologize for the inconvenience. Our support team will review your payment and order details to provide an update.",
+    "generated_draft": "We apologize for the inconvenience. Our support team will review your payment and order details to provide an update.",
+    "error_message": "",
+    "generation_ms": 36991.27790000057
+  },
+  {
+    "complaint": "The parcel arrived today but the phone screen is cracked. I need help with the damaged product.",
+    "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "prompt_version": "v2",
+    "prompt_sha256": "0c036ea8fc90dbf0981020c24f82450b7830bfb32bacf2c821931f26a2d8d4e3",
+    "extraction_status": "success",
+    "response_status": "success",
+    "extracted_json": "{\"issue\":\"Parcel arrived with a cracked phone screen\",\"amount\":null,\"order_status\":null}",
+    "raw_extraction": "{\"issue\": \"Parcel arrived with a cracked phone screen\", \"amount\": null, \"order_status\": null}",
+    "raw_response": "We apologize for the inconvenience. Our support team will review your delivery complaint and provide an update.",
+    "generated_draft": "We apologize for the inconvenience. Our support team will review your delivery complaint and provide an update.",
+    "error_message": "",
+    "generation_ms": 13791.38109998894
+  },
+  {
+    "complaint": "My payment was deducted twice, but I still have not received an order confirmation.",
+    "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "prompt_version": "v2",
+    "prompt_sha256": "0c036ea8fc90dbf0981020c24f82450b7830bfb32bacf2c821931f26a2d8d4e3",
+    "extraction_status": "success",
+    "response_status": "success",
+    "extracted_json": "{\"issue\":\"Payment deducted twice, but I still have not received an order confirmation\",\"amount\":null,\"order_status\":null}",
+    "raw_extraction": "{\"issue\": \"Payment deducted twice, but I still have not received an order confirmation\", \"amount\": null, \"order_status\": null}",
+    "raw_response": "We apologize for the inconvenience. Our support team will review your payment complaint and provide an update.",
+    "generated_draft": "We apologize for the inconvenience. Our support team will review your payment complaint and provide an update.",
+    "error_message": "",
+    "generation_ms": 13161.06270000455
+  }
+]

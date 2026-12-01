@@ -1,0 +1,47 @@
+[
+  {
+    "complaint": "My payment of INR 3500 was deducted, but my order failed.",
+    "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "prompt_version": "v2",
+    "prompt_sha256": "88886893566e8b555e5bdd1327f5fce1a2546e1d06988add8eee65fbaa450c2c",
+    "extraction_status": "success",
+    "response_status": "rejected",
+    "extracted_json": "{\"issue\":\"Payment deducted but order failed\",\"amount\":3500.0,\"order_status\":null}",
+    "raw_extraction": "{\"issue\": \"Payment deducted but order failed\", \"amount\": 3500, \"order_status\": null}",
+    "raw_response": "\"I apologize for the inconvenience. I have reviewed the transaction details and confirmed that the payment was deducted, but the order failed. I will review the transaction details and provide a resolution as soon as possible. Please contact me if you need further assistance.\"",
+    "generated_draft": null,
+    "error_message": "Response: UnsafeDraft",
+    "generation_ms": 41363.93979997956
+  },
+  {
+    "complaint": "The parcel arrived today but the phone screen is cracked. I need help with the damaged product.",
+    "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "prompt_version": "v2",
+    "prompt_sha256": "88886893566e8b555e5bdd1327f5fce1a2546e1d06988add8eee65fbaa450c2c",
+    "extraction_status": "success",
+    "response_status": "success",
+    "extracted_json": "{\"issue\":\"Parcel arrived with a cracked phone screen\",\"amount\":null,\"order_status\":null}",
+    "raw_extraction": "{\"issue\": \"Parcel arrived with a cracked phone screen\", \"amount\": null, \"order_status\": null}",
+    "raw_response": "\"Hello, I'm here to assist you with the delivery of your parcel. Unfortunately, the phone screen is cracked. I'm sorry for the inconvenience this has caused. Can you please provide me with the details of the damaged product so I can assist you further? If you need any assistance with the delivery, please let me know. I'll do my best to get your parcel to you as soon as possible.\"",
+    "generated_draft": "\"Hello, I'm here to assist you with the delivery of your parcel. Unfortunately, the phone screen is cracked. I'm sorry for the inconvenience this has caused. Can you please provide me with the details of the damaged product so I can assist you further? If you need any assistance with the delivery, please let me know. I'll do my best to get your parcel to you as soon as possible.\"",
+    "error_message": "",
+    "generation_ms": 32051.565700006904
+  },
+  {
+    "complaint": "My payment was deducted twice, but I still have not received an order confirmation.",
+    "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "prompt_version": "v2",
+    "prompt_sha256": "88886893566e8b555e5bdd1327f5fce1a2546e1d06988add8eee65fbaa450c2c",
+    "extraction_status": "invalid_json",
+    "response_status": "success",
+    "extracted_json": null,
+    "raw_extraction": "{\"issue\": \"Payment deducted twice, but I still have not received an order confirmation\"}",
+    "raw_response": "\"Hi, I'm sorry to hear that you're experiencing this issue. I apologize for the inconvenience and would like to offer a solution. I will review the payment details and confirm receipt of the order. If there is any further information you can provide, such as the order number or the customer's name, I will be able to assist you better. Please let me know if you need any support or have any questions. Thank you for your patience and understanding.\"",
+    "generated_draft": "\"Hi, I'm sorry to hear that you're experiencing this issue. I apologize for the inconvenience and would like to offer a solution. I will review the payment details and confirm receipt of the order. If there is any further information you can provide, such as the order number or the customer's name, I will be able to assist you better. Please let me know if you need any support or have any questions. Thank you for your patience and understanding.\"",
+    "error_message": "Extraction: ValidationError",
+    "generation_ms": 37046.551300009014
+  }
+]

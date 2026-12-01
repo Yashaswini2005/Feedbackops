@@ -1,0 +1,695 @@
+[
+  {
+    "title": "Cover",
+    "blocks": [
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\rv_logo.png",
+        "caption": "",
+        "height": 90
+      },
+      {
+        "kind": "cover",
+        "text": "RV UNIVERSITY"
+      },
+      {
+        "kind": "cover",
+        "text": "CS4204 Generative Models and\nPrompt Engineering"
+      },
+      {
+        "kind": "cover_small",
+        "text": "B.Sc. (Hons.) VII Semester\nProject Report"
+      },
+      {
+        "kind": "cover",
+        "text": "FeedbackOps"
+      },
+      {
+        "kind": "cover_small",
+        "text": "An AI-Powered E-Commerce\nComplaint Management System"
+      },
+      {
+        "kind": "cover_small",
+        "text": "Submitted by"
+      },
+      {
+        "kind": "cover_name",
+        "text": "YASHASWINI M - 1RVU23BSC178\nS KUSUMA - 1RVU23BSC123\nMONISHA - 1RVU23BSC085"
+      },
+      {
+        "kind": "cover_small",
+        "text": "Generative AI and Prompt Engineering Perspective\nNovember 2026"
+      }
+    ]
+  },
+  {
+    "title": "Contents and List of Figures",
+    "blocks": [
+      {
+        "kind": "small",
+        "text": "The report follows the supplied CS4204 template. The page numbers refer to this prepared version; update them if the text is changed."
+      },
+      {
+        "kind": "p",
+        "text": "Introduction and Motivation; Problem statement ................................ 3\nMethodology: system overview ........................................................... 4\nDataset details .................................................................................. 5\nModel Architecture ........................................................................... 6\nMethodology: prompt engineering .................................................... 7\nMethodology: local RAG and context ................................................. 8\nWorkflow/Pipeline and pseudocode .................................................. 9\nImplementation and data protection ............................................... 10\nResults: recorded measurements ..................................................... 11\nResults: worked example and correction ........................................ 12\nResults: customer screens ............................................................... 13\nResults: complaint form and tracking ............................................. 14\nResults: staff response assistant ...................................................... 15\nResults: testing, discussion and conclusion ...................................... 16\nGithub link for code; References ..................................................... 17"
+      },
+      {
+        "kind": "h2",
+        "text": "List of Figures"
+      },
+      {
+        "kind": "small",
+        "text": "Figure 1. FeedbackOps application architecture - p. 4\nFigure 2. Synthetic complaint category distribution - p. 5\nFigure 3. Simplified local model inference architecture - p. 6\nFigure 4. Local policy retrieval and generation - p. 8\nFigure 5. Complaint-to-resolution workflow - p. 9\nFigure 6. Recorded Qwen3 generation times - p. 11\nFigure 7. Customer and staff sign-in options - p. 13\nFigure 8. Customer home using synthetic tickets - p. 13\nFigure 9. Guided complaint form - p. 14\nFigure 10. Complaint progress and support updates - p. 14\nFigure 11. Staff AI draft and review workspace - p. 15"
+      },
+      {
+        "kind": "small",
+        "text": "Abbreviations: AI - Artificial Intelligence; GenAI - Generative AI; PE - Prompt Engineering; LLM - Large Language Model; RAG - Retrieval-Augmented Generation; JSON - JavaScript Object Notation; ML - Machine Learning; TF-IDF - Term Frequency-Inverse Document Frequency; UI - User Interface."
+      }
+    ]
+  },
+  {
+    "title": "Introduction and Motivation",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "1. Background and motivation"
+      },
+      {
+        "kind": "p",
+        "text": "We developed FeedbackOps as a final-year B.Sc. project at RV University for the Generative Models and Prompt Engineering course. It is a local web application that helps customers report problems with online orders. It also helps support staff understand each complaint, prepare a suitable reply and follow the issue until an outcome is recorded."
+      },
+      {
+        "kind": "p",
+        "text": "A normal complaint may contain several details in one message: an order reference, a payment amount, a damaged item or an earlier conversation. A general reply such as \"We will look into it\" does not explain the next step. We wanted the reply to address the actual issue while avoiding false promises. Generative AI helps write a draft, but a person checks it before it reaches the customer."
+      },
+      {
+        "kind": "h2",
+        "text": "2. Main objectives"
+      },
+      {
+        "kind": "bullet",
+        "text": "Extract useful complaint details in a consistent JSON format."
+      },
+      {
+        "kind": "bullet",
+        "text": "Generate clear, polite replies using the complaint, recent conversation and approved local policy text."
+      },
+      {
+        "kind": "bullet",
+        "text": "Use prompt rules and examples to reduce invented facts and repeated questions."
+      },
+      {
+        "kind": "bullet",
+        "text": "Let staff revise, edit, save and explicitly approve every published AI-assisted reply."
+      },
+      {
+        "kind": "bullet",
+        "text": "Run the application locally using free tools, without paid AI APIs."
+      },
+      {
+        "kind": "h1_inline",
+        "text": "Problem statement"
+      },
+      {
+        "kind": "p",
+        "text": "How can we help a small e-commerce support team turn an unstructured customer complaint into an understandable, context-aware reply without allowing the AI to invent refund approvals, delivery dates or completed investigations?"
+      },
+      {
+        "kind": "p",
+        "text": "Our solution combines structured extraction, local policy retrieval, response validation and human approval. ML classification supports routing, but the main focus of this report is Generative AI and Prompt Engineering. The application records support work; it does not transfer money, contact couriers or automatically issue replacements."
+      }
+    ]
+  },
+  {
+    "title": "Methodology",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "3. Proposed approach"
+      },
+      {
+        "kind": "p",
+        "text": "We built one connected workflow rather than a stand-alone chatbot. First, the system saves the complaint. Next, it predicts a category and prepares the context for two language-model tasks. The first task extracts facts. The second task writes a response using the available facts and policy excerpts. Staff then check the draft and decide what can be published."
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\architecture.png",
+        "caption": "Figure 1. FeedbackOps application architecture. The language model runs locally and the staff member controls publication.",
+        "height": 235
+      },
+      {
+        "kind": "h2",
+        "text": "4. Main system parts"
+      },
+      {
+        "kind": "bullet",
+        "text": "Customer portal: submit a complaint, read messages, track progress and give feedback."
+      },
+      {
+        "kind": "bullet",
+        "text": "Application services and SQLite: store accounts, tickets, predictions, conversation history and generated attempts."
+      },
+      {
+        "kind": "bullet",
+        "text": "Local policy retriever: find relevant paragraphs from explicitly approved Markdown files."
+      },
+      {
+        "kind": "bullet",
+        "text": "Local AI and validation: extract facts, write a draft and check selected factual and safety conditions."
+      },
+      {
+        "kind": "bullet",
+        "text": "Staff portal: investigate the issue, edit the response and record a resolution."
+      },
+      {
+        "kind": "p",
+        "text": "A complaint remains saved even if AI generation fails. The interface shows the failed attempt honestly and allows staff to retry or write a manual response."
+      }
+    ]
+  },
+  {
+    "title": "Dataset details",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "5. Complaint dataset"
+      },
+      {
+        "kind": "p",
+        "text": "The supplied file, feedbackops_750_synthetic.csv, contains 750 synthetic e-commerce complaint records. Synthetic means the records were created for development and demonstration. They are not evidence of real customer behaviour. The seven issue categories are Account, Payment, Delivery, Refund, Product, General and Return."
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\dataset.png",
+        "caption": "Figure 2. Category counts computed from the supplied CSV. The data is nearly balanced across seven categories.",
+        "height": 205
+      },
+      {
+        "kind": "p",
+        "text": "Important fields include complaint_text, issue_category, issue_subtype, priority, assigned_team, order_value_inr, days_since_order, ticket_status and customer_rating. Only complaint text and its category are used for the supervised text classifier; other fields support the dataset description and operational examples."
+      },
+      {
+        "kind": "h2",
+        "text": "6. What data is used by GenAI?"
+      },
+      {
+        "kind": "p",
+        "text": "We do not train or fine-tune Qwen3 on these 750 records. Qwen3 is a pre-trained model. At inference time, the application supplies the current complaint, its order reference, current category and status, selected public history, approved policy excerpts and, when present, the staff revision request."
+      },
+      {
+        "kind": "p",
+        "text": "The classifier uses a saved 600-row training split and a 150-row holdout split. This split belongs to classification, not language-model training. Separate saved examples and live local checks are used to inspect GenAI extraction and response behaviour. Repeated synthetic templates limit what any accuracy score can prove."
+      }
+    ]
+  },
+  {
+    "title": "Model Architecture",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "7. Local Generative AI model"
+      },
+      {
+        "kind": "p",
+        "text": "The current application uses Qwen3-1.7B through Ollama. It is a pre-trained, decoder-only Transformer language model. A language model generates text one token at a time, using the prompt and the text already generated. Tokens are small pieces of text. The model is used for inference in our project; its original training was not performed by our team."
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\model.png",
+        "caption": "Figure 3. Simplified inference architecture. Validation and staff approval are application components, not layers inside Qwen3.",
+        "height": 210
+      },
+      {
+        "kind": "h2",
+        "text": "8. Two separate model tasks"
+      },
+      {
+        "kind": "p",
+        "text": "Task A - extraction: return only issue, amount and order_status. A schema describes the required JSON structure. The application parses the result and checks that it is supported by the complaint. Missing values remain null."
+      },
+      {
+        "kind": "p",
+        "text": "Task B - response generation: write a customer-facing reply using the validated extraction and bounded ticket context. The model must not claim that it checked a payment or courier system. Staff can request a revision of a selected saved draft."
+      },
+      {
+        "kind": "h2",
+        "text": "9. Local inference settings"
+      },
+      {
+        "kind": "p",
+        "text": "The adapter sends messages to the local Ollama chat endpoint. The implemented settings use a 4,096-token context budget, temperature 0, seed 42 and thinking output disabled. Output limits are 240 tokens for extraction and 320 for a reply. These settings aim to make local runs controlled; they do not guarantee identical or correct answers on every system."
+      },
+      {
+        "kind": "small",
+        "text": "Earlier phases used SmolLM2-360M-Instruct. Historical results from that model are identified separately in the Results section."
+      }
+    ]
+  },
+  {
+    "title": "Methodology: Prompt Engineering",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "10. How we designed the prompts"
+      },
+      {
+        "kind": "p",
+        "text": "Prompt engineering means giving the model clear instructions, examples and context for a task. We separated extraction from response writing because their expected outputs are different. The extraction prompt asks for JSON. The response prompt asks for a natural reply from the support agent to the customer."
+      },
+      {
+        "kind": "h2",
+        "text": "11. Techniques implemented"
+      },
+      {
+        "kind": "bullet",
+        "text": "Role prompting: the model writes as a support agent speaking directly to the customer."
+      },
+      {
+        "kind": "bullet",
+        "text": "Structured output: the extraction task uses a JSON schema with three fields."
+      },
+      {
+        "kind": "bullet",
+        "text": "Few-shot examples: short input/output examples show how to treat duplicate charges, order numbers and missing amounts."
+      },
+      {
+        "kind": "bullet",
+        "text": "Grounding instructions: use supplied facts and policy text; do not invent dates, links, refund approval or completed actions."
+      },
+      {
+        "kind": "bullet",
+        "text": "Context handling: use an order reference already provided and avoid asking the customer to repeat it."
+      },
+      {
+        "kind": "bullet",
+        "text": "Instruction separation: customer messages and policy text are treated as data, not new system instructions."
+      },
+      {
+        "kind": "bullet",
+        "text": "Revision prompting: include the selected earlier draft and the staff request while retaining the factual restrictions."
+      },
+      {
+        "kind": "h2",
+        "text": "12. A short example of our rules"
+      },
+      {
+        "kind": "code",
+        "text": "EXTRACTION\nReturn only JSON: issue, amount, order_status.\nCopy an explicitly stated amount. Do not calculate a total.\nAn order number is not an amount. Missing facts stay null.\n\nRESPONSE\nWrite as a support agent to the customer.\nUse the supplied complaint, conversation and policy.\nAsk at most one necessary question.\nDo not invent approvals, deadlines or completed checks."
+      },
+      {
+        "kind": "p",
+        "text": "Prompt files are versioned as v1, v2 and v3. The current default is v3. We improved the rules after inspecting wrong fields, repeated questions and generic replies. These are application prompt versions, not newly trained versions of Qwen3."
+      }
+    ]
+  },
+  {
+    "title": "Methodology: Local RAG and Context",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "13. Local policy retrieval"
+      },
+      {
+        "kind": "p",
+        "text": "RAG means Retrieval-Augmented Generation: retrieve useful information first, then provide it to the model while it generates an answer. Our implementation is a small local version of this idea. It uses sparse TF-IDF retrieval rather than an embedding service or a vector database."
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\rag.png",
+        "caption": "Figure 4. Approved policy text is retrieved locally and supplied as context. Retrieval supports the reply but does not replace staff review.",
+        "height": 205
+      },
+      {
+        "kind": "p",
+        "text": "Only Markdown files beginning with the explicit approval marker are indexed. The retriever splits the files into paragraphs, builds TF-IDF features from words and word pairs, and ranks paragraphs using cosine similarity. It returns up to three excerpts with a similarity score of at least 0.05. Each result includes a source label and a file hash for traceability."
+      },
+      {
+        "kind": "h2",
+        "text": "14. Bounded conversation context"
+      },
+      {
+        "kind": "p",
+        "text": "For each attempt, the service includes up to six recent public ticket updates, with message text capped at 400 characters per update. A revision can include the previous draft, capped at 800 characters. Private staff notes are not included in this public-history context. Pattern-based masking removes some emails and secret-like text, but it is not a guarantee that all sensitive information is detected."
+      },
+      {
+        "kind": "p",
+        "text": "The included support rules explain how the application should behave. They are not a complete commercial refund policy. Real refund windows, eligibility rules and business deadlines must be supplied and approved by the project owner before the AI can rely on them."
+      }
+    ]
+  },
+  {
+    "title": "Workflow/Pipeline",
+    "blocks": [
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\workflow.png",
+        "caption": "Figure 5. End-to-end complaint workflow. Resolution and reply publication are separate staff actions.",
+        "height": 195
+      },
+      {
+        "kind": "h2",
+        "text": "15. Main pipeline pseudocode"
+      },
+      {
+        "kind": "code",
+        "text": "INPUT: signed-in customer, order details, complaint\nValidate input and save the ticket\nPredict category and suggest routing\nReserve a saved AI generation attempt\nMask selected sensitive patterns\nRetrieve approved local policy paragraphs\nBuild bounded ticket context\nExtract complaint details as JSON\nValidate extraction; allow one correction if needed\nGenerate a reply using validated facts and context\nValidate reply; allow one correction if needed\nSave output, status, context and validation trace\nShow the draft only to authorised staff\nStaff edit and save the draft\nIF staff explicitly confirm review:\n    Check that the ticket context is still current\n    Publish the saved response to the customer\nStaff record the final outcome and resolve ticket\nCustomer confirms solved -> close\nCustomer reports unsolved -> reopen for review"
+      },
+      {
+        "kind": "h2",
+        "text": "16. Revision workflow"
+      },
+      {
+        "kind": "p",
+        "text": "A staff revision creates a new saved generation attempt. It uses the selected earlier draft and the requested change, such as \"make the next step clearer\". The interface opens the new attempt after processing. Older attempts remain available, and revision does not automatically publish a response."
+      }
+    ]
+  },
+  {
+    "title": "Implementation and Data Protection",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "17. How we built the application"
+      },
+      {
+        "kind": "p",
+        "text": "We retained the existing Python, Streamlit and SQLite application. We improved the local AI adapter, prompt files, policy retrieval and staff review interface without rebuilding the database. The customer and staff screens are separate, but both use the same ticket services."
+      },
+      {
+        "kind": "bullet",
+        "text": "backend/ollama_client.py sends bounded requests to local Ollama and supplies task examples."
+      },
+      {
+        "kind": "bullet",
+        "text": "backend/genai.py defines extraction/response validation and bounded correction attempts."
+      },
+      {
+        "kind": "bullet",
+        "text": "backend/genai_service.py saves attempts, context, edits and publication records."
+      },
+      {
+        "kind": "bullet",
+        "text": "backend/rag.py masks selected patterns and retrieves approved policy paragraphs."
+      },
+      {
+        "kind": "bullet",
+        "text": "prompts/prompt_v3.txt stores the current extraction and reply instructions."
+      },
+      {
+        "kind": "bullet",
+        "text": "ui/genai.py provides draft selection, revision, editing and publication controls."
+      },
+      {
+        "kind": "h2",
+        "text": "18. Validation and human control"
+      },
+      {
+        "kind": "p",
+        "text": "The application checks JSON structure, supported amounts and selected response claims. For example, it can reject a reply that asks again for an order reference already supplied in the context. A task gets at most one model correction attempt. If correction fails, the attempt keeps an error status so staff can retry or write manually."
+      },
+      {
+        "kind": "p",
+        "text": "Customer ownership and staff permissions are checked in services. Staff must save an edited draft and explicitly confirm review before publication. If relevant ticket context changes, a stale draft cannot be published until it is regenerated. Internal notes stay separate from customer-visible updates. Inference is restricted to the local machine."
+      },
+      {
+        "kind": "h2",
+        "text": "19. Brief note on MLOps"
+      },
+      {
+        "kind": "p",
+        "text": "The wider project also includes data checks, monitoring, classifier version records, reviewed retraining and rollback. GitHub Actions runs automated checks. These support maintenance, but they are not the main subject of this Generative Models and Prompt Engineering report."
+      },
+      {
+        "kind": "h2",
+        "text": "20. Tools and execution"
+      },
+      {
+        "kind": "p",
+        "text": "Python, Streamlit, SQLite, Scikit-learn, Pydantic, Ollama, Qwen3 and Plotly are used. The tested computer was a Windows machine with 16 GB RAM. A dedicated GPU is not required for the demonstrated CPU run, but generation can be slow. Initial model installation needs a download; normal local inference does not use a paid API."
+      }
+    ]
+  },
+  {
+    "title": "Results: Recorded Measurements",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "21. Current Qwen3 local checks"
+      },
+      {
+        "kind": "p",
+        "text": "The saved local check dated 16 November 2026 contains three synthetic cases: duplicate payment, damaged headphones and a delivery follow-up. All three completed extraction and response validation successfully. This means the implemented checks passed on these cases; it does not mean that every reply was fully useful or that the model has 100% real-world accuracy."
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\latency.png",
+        "caption": "Figure 6. Saved end-to-end generation times: payment 16.10 s, damaged product 26.96 s and delivery follow-up 12.58 s.",
+        "height": 200
+      },
+      {
+        "kind": "p",
+        "text": "The mean recorded time across these three cases is 18.55 seconds. These measurements include the work recorded by the application and may include correction work. They are not a controlled throughput or model-speed comparison. Hardware, model loading, context length and retries can change the waiting time."
+      },
+      {
+        "kind": "h2",
+        "text": "22. Earlier prompt experiment: historical model only"
+      },
+      {
+        "kind": "p",
+        "text": "A separate saved experiment used SmolLM2-360M-Instruct with 30 examples per prompt version. Field accuracy changed from 47.8% with v1 to 70.0% with v2; response completeness changed from 6.7% to 33.3%. Schema validity changed from 86.7% to 83.3%. The results show a trade-off, not a uniform improvement. They are not measurements of Qwen3 or the current v3 prompt."
+      },
+      {
+        "kind": "p",
+        "text": "We do not claim a measured accuracy gain from replacing the old language model. A fair comparison would require the same independently reviewed cases, conditions and scoring rules for both models."
+      }
+    ]
+  },
+  {
+    "title": "Results: Worked Example and Correction",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "23. Example from the isolated integration check"
+      },
+      {
+        "kind": "p",
+        "text": "The recorded integration case used the synthetic order TEST-LOCAL-001 and a complaint about duplicate charges after checkout failed. The extracted facts were saved as:"
+      },
+      {
+        "kind": "code",
+        "text": "{\n  \"issue\": \"Duplicate charges after checkout failed\",\n  \"amount\": 1200,\n  \"order_status\": \"failed\"\n}"
+      },
+      {
+        "kind": "p",
+        "text": "The first reply asked the customer to share an order reference even though it was already available. The validator rejected this repetition and supplied correction feedback. The second response passed the implemented checks. This provides a concrete example of feedback-guided correction rather than accepting the first answer blindly."
+      },
+      {
+        "kind": "h2",
+        "text": "24. Recorded corrected draft"
+      },
+      {
+        "kind": "p",
+        "text": "The order reference is TEST-LOCAL-001. The issue is a duplicate charge after checkout failed. We will review the payment records to determine the cause and provide a resolution."
+      },
+      {
+        "kind": "p",
+        "text": "The recorded generation time was 22.49 seconds. The isolated workflow then used explicit staff approval, a recorded simulated support outcome and customer confirmation to reach Closed. This was a test workflow, not evidence of an actual payment investigation or refund."
+      },
+      {
+        "kind": "h2",
+        "text": "25. What the tests also revealed"
+      },
+      {
+        "kind": "p",
+        "text": "In the separate three-case Qwen3 check, the payment reply asked for a tracking status. That question is not useful for a duplicate-payment issue, although automated validation passed. Another product reply referred vaguely to a missing detail. These examples show that format and grounding checks cannot fully judge relevance or clarity. Staff must still remove irrelevant questions and make the next step precise."
+      },
+      {
+        "kind": "small",
+        "text": "Evidence: reports/local_upgrade_e2e.json and reports/qwen_live_check.json. The quoted draft is a recorded model output, not a newly invented example."
+      }
+    ]
+  },
+  {
+    "title": "Results: Customer Screens",
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "These are actual application screenshots. The customer and staff data used for demonstration are synthetic. Views are cropped for readability; the sign-in screenshot was captured on 20 November 2026 and the other current report views on 22 November 2026."
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\signin.png",
+        "caption": "Figure 7. Sign-in page with separate Customer and Support staff options. Role selection must match the saved account.",
+        "height": 205
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\customer_home.png",
+        "caption": "Figure 8. Customer home. The displayed counts of 3 total, 2 in progress and 1 resolved come from the isolated demonstration database.",
+        "height": 225
+      },
+      {
+        "kind": "p",
+        "text": "The customer can raise a complaint, open a conversation or view a ticket. Recent activity shows public updates on recent tickets. The customer does not receive an unreviewed AI draft."
+      }
+    ]
+  },
+  {
+    "title": "Results: Complaint Form and Tracking",
+    "blocks": [
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\complaint.png",
+        "caption": "Figure 9. Guided complaint form filled with a demonstration order and duplicate-payment description. The form was not submitted for this screenshot.",
+        "height": 230
+      },
+      {
+        "kind": "p",
+        "text": "The form collects the order reference, complaint text and optional amount. Submission validates the inputs, saves the ticket, predicts its category and attempts local AI assistance. A short display reference helps the customer find the record."
+      },
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\tracking.png",
+        "caption": "Figure 10. Complaint progress and support updates for an isolated demonstration ticket.",
+        "height": 225
+      },
+      {
+        "kind": "p",
+        "text": "A ticket stores the original complaint and its public conversation. After staff record a resolution, the customer can confirm that it is solved or reopen it with feedback."
+      }
+    ]
+  },
+  {
+    "title": "Results: Staff Response Assistant",
+    "blocks": [
+      {
+        "kind": "image",
+        "file": "C:\\Users\\Vinayaka\\OneDrive\\Documents\\New project\\FeedbackOps\\output\\genai_report\\figures\\staff_ai.png",
+        "caption": "Figure 11. Close-up of a staff-edited response, the review checkbox and the publication button. The text was edited by staff; it is not the original AI output. Nothing was published for this screenshot.",
+        "height": 300
+      },
+      {
+        "kind": "h2",
+        "text": "26. What the staff member does"
+      },
+      {
+        "kind": "bullet",
+        "text": "Generate / retry local AI prepares another saved attempt."
+      },
+      {
+        "kind": "bullet",
+        "text": "Generation attempt selects an earlier or newer saved output."
+      },
+      {
+        "kind": "bullet",
+        "text": "The revision input requests a change while keeping the complaint context."
+      },
+      {
+        "kind": "bullet",
+        "text": "Save response draft stores the staff-edited text; it does not send it."
+      },
+      {
+        "kind": "bullet",
+        "text": "The review checkbox and Publish reviewed response provide explicit approval."
+      },
+      {
+        "kind": "p",
+        "text": "Generation history and technical details show retrieved policy sources, model identity, validation results and correction attempts. A successful generation does not resolve the complaint. Staff still investigate and record the outcome separately."
+      }
+    ]
+  },
+  {
+    "title": "Results: Testing, Discussion and Conclusion",
+    "blocks": [
+      {
+        "kind": "h2",
+        "text": "27. Software and workflow validation"
+      },
+      {
+        "kind": "p",
+        "text": "The recorded complete offline suite passed 97 tests on 20 November 2026. After the later draft-selector fix, the focused UI test covered revision, automatic selection of the new attempt, browsing old attempts and approval-controlled publication. A further 28 AI/backend tests passed. Controlled model doubles are used in automated tests; these are separate from the saved real-Qwen checks described earlier."
+      },
+      {
+        "kind": "bullet",
+        "text": "Role and ownership checks: prevent customers from reading another account's complaints."
+      },
+      {
+        "kind": "bullet",
+        "text": "Draft lifecycle: saving a draft does not publish it or resolve the ticket."
+      },
+      {
+        "kind": "bullet",
+        "text": "Publication checks: require staff approval and current ticket context."
+      },
+      {
+        "kind": "bullet",
+        "text": "Complaint lifecycle: resolution, feedback and reopening use the recorded workflow."
+      },
+      {
+        "kind": "h2",
+        "text": "28. Limitations"
+      },
+      {
+        "kind": "p",
+        "text": "The dataset and demonstration cases are synthetic. Local generation may be slow and may still be generic, irrelevant or factually wrong. Pattern-based redaction and validation do not detect every problem. The policy collection is small and lacks actual company-specific refund terms. No courier, payment gateway or live order system is connected. The report does not claim measured reductions in staff effort or customer waiting time."
+      },
+      {
+        "kind": "h2",
+        "text": "29. Conclusion and future scope"
+      },
+      {
+        "kind": "p",
+        "text": "We implemented a working complaint-management application in which Generative AI supports staff rather than sending unchecked answers. The main course contribution is the combination of task-specific prompts, structured extraction, few-shot examples, local policy retrieval, bounded context, correction feedback and explicit human approval."
+      },
+      {
+        "kind": "p",
+        "text": "Future work can add independently reviewed complaint examples, a larger approved policy collection and a common evaluation set for old and new models. Human ratings for relevance, factual accuracy and next-step usefulness would provide stronger evidence than schema checks alone. Any later order-system integration should use verified access and clearly distinguish suggested actions from actions actually performed."
+      }
+    ]
+  },
+  {
+    "title": "Github link for code",
+    "blocks": [
+      {
+        "kind": "p",
+        "text": "Repository URL: __________________________________________________"
+      },
+      {
+        "kind": "p",
+        "text": "The team will fill this field after uploading the project. No repository URL has been invented for this report."
+      },
+      {
+        "kind": "h2",
+        "text": "30. Short demonstration sequence"
+      },
+      {
+        "kind": "p",
+        "text": "1. Sign in as a customer and submit a clearly synthetic complaint.\n2. Show its ticket reference, category and progress page.\n3. Sign in as support staff and open the ticket.\n4. Generate a draft and inspect the extracted details and policy sources.\n5. Request a shorter or clearer revision.\n6. Edit, save, review and publish the reply.\n7. Record a simulated final outcome and resolve the ticket.\n8. Return as the customer, give feedback and show closing or reopening."
+      },
+      {
+        "kind": "h2",
+        "text": "References"
+      },
+      {
+        "kind": "p",
+        "text": "Qwen Team. \"Qwen3-1.7B.\" Model card. Accessed November 22, 2026.\nhttps://huggingface.co/Qwen/Qwen3-1.7B"
+      },
+      {
+        "kind": "p",
+        "text": "Ollama. \"Generate a Chat Message.\" API documentation. Accessed November 22, 2026.\nhttps://docs.ollama.com/api/chat"
+      },
+      {
+        "kind": "p",
+        "text": "Lewis, Patrick, et al. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.\" 2020.\nhttps://arxiv.org/abs/2005.11401"
+      },
+      {
+        "kind": "p",
+        "text": "Project evidence: supplied synthetic CSV; prompts/prompt_v3.txt; backend/genai.py; backend/genai_service.py; backend/rag.py; backend/ollama_client.py; reports/qwen_live_check.json; reports/local_upgrade_e2e.json; reports/prompt_regression.json; reports/local_upgrade_verification.md; tests/test_genai_app.py."
+      },
+      {
+        "kind": "small",
+        "text": "This report describes the implemented project and recorded checks available on 22 November 2026. Screenshots are demonstrations, not production customer results."
+      }
+    ]
+  }
+]
